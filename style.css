@@ -1,0 +1,257 @@
+:root {
+  --Purple-100: hsl(254, 88%, 90%);
+  --Purple-500: hsl(256, 67%, 59%);
+  --Yellow-100: hsl(31, 66%, 93%);
+  --Yellow-500: hsl(39, 100%, 71%);
+  --White: hsl(0, 0%, 100%);
+  --Black: hsl(0, 0%, 7%);
+  --Background: hsl(0, 0%, 90%);
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding: min(8%, 2rem);
+  min-height: 100vh;
+
+  font-family: "DM Sans", sans-serif;
+  color: var(--Black);
+  background-color: var(--Background);
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.5rem;
+  padding: min(8%, 2rem);
+  border-radius: 0.5rem;
+  background-color: var(--White);
+  overflow: hidden;
+}
+
+.card__title {
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--Black);
+}
+
+.card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card__description {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--Black);
+}
+
+.card--hero {
+  background-color: var(--Purple-500);
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+
+  .card__title {
+    font-size: 3rem;
+    line-height: 0.9;
+    color: var(--White);
+  }
+
+  .card__title-highlight {
+    color: var(--Yellow-500);
+  }
+
+  .card__img {
+    width: 12rem;
+  }
+
+  .card__description {
+    color: var(--White);
+  }
+}
+
+.card--schedule {
+  background-color: var(--Yellow-500);
+  padding-bottom: 0;
+
+  .card__img {
+    width: 11rem;
+  }
+}
+
+.card--timing {
+  align-items: center;
+  text-align: center;
+  background-color: var(--Purple-100);
+}
+
+.card--followers {
+  align-items: center;
+  text-align: center;
+  padding-inline: 2rem;
+  background-color: var(--Purple-500);
+
+  .card__title {
+    font-size: 2rem;
+    color: var(--White);
+  }
+}
+
+.card--growth {
+  .card__title {
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .card__title-highlight {
+    display: block;
+    font-size: 2.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .card__img {
+    width: 11rem;
+  }
+}
+
+.card--create {
+  background-color: var(--Yellow-100);
+
+  .card__title {
+    font-size: 1.875rem;
+  }
+
+  .card__title-highlight {
+    font-style: italic;
+    color: var(--Purple-500);
+  }
+
+  .card__img {
+    width: 12rem;
+  }
+}
+
+.card--ai {
+  background-color: var(--Yellow-500);
+
+  .card__title {
+    font-size: 1.875rem;
+  }
+
+  .card__img {
+    width: 14rem;
+  }
+}
+
+.attribution {
+  margin-top: 1rem;
+  font-size: 0.6875rem;
+  text-align: center;
+
+  a {
+    color: hsl(228, 45%, 44%);
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "create hero hero timing"
+      "create platforms schedule timing"
+      "ai platforms schedule timing"
+      "ai growth followers followers";
+    max-width: 96rem;
+  }
+
+  .card__title {
+    font-size: 1.5rem;
+  }
+
+  .card--hero {
+    grid-area: hero;
+  }
+
+  .card--platforms {
+    grid-area: platforms;
+
+    .card__img {
+      width: 135%;
+    }
+  }
+
+  .card--schedule {
+    grid-area: schedule;
+
+    .card__img {
+      width: 100%;
+      margin-bottom: -6rem;
+    }
+  }
+
+  .card--timing {
+    grid-area: timing;
+    align-items: start;
+    text-align: left;
+
+    .card__img {
+      width: 160%;
+    }
+  }
+
+  .card--followers {
+    grid-area: followers;
+    flex-direction: row;
+    padding: min(8%, 2rem);
+    text-align: left;
+
+    .card__img {
+      width: 12rem;
+    }
+  }
+
+  .card--growth {
+    grid-area: growth;
+    justify-content: space-between;
+  }
+
+  .card--create {
+    grid-area: create;
+    justify-content: center;
+  }
+
+  .card--ai {
+    grid-area: ai;
+    justify-content: space-between;
+
+    .card__img {
+      width: 100%;
+    }
+  }
+}
